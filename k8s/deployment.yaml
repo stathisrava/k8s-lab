@@ -1,18 +1,43 @@
-apiVersion: apps/v1        # API version (just copy it)
-kind: Deployment           # type: "keep my app running"
+apiVersion: apps/v1
+kind: Deployment
 metadata:
-  name: my-cv            # name of this Deployment
+  name: my-cv
 spec:
-  replicas: 3              # how many copies (pods) to keep running
+  #replicas: 3
   selector:
     matchLabels:
-      app: my-cv         # "manage the pods that have this label"
-  template:                # blueprint for each pod
+      app: my-cv
+  template:
     metadata:
       labels:
-        app: my-cv      # label each pod gets (must match the one above)
+        app: my-cv
     spec:
       containers:
-        - name: nginx      # container name (anything you like)
-          image: mycv:v3      # the image you built
+        - name: nginx
+          image: mycv:v3
           imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 80
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 128Mi
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 5
