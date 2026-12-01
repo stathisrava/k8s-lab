@@ -21,6 +21,9 @@ minikube delete    # wipe the whole cluster and start from scratch
     WHEN I CHANGE SOMETHING IN DEPLOYMENT
 kubectl apply -f k8s/deployment.yaml
 kubectl get pods
+    I CAN DO THAT ALSO
+kubectl scale deployment my-cv --replicas=2
+
 
     IF I CHANGE SOMETHING IN THE HTML (I DO VERSION2) 
 My running pods don’t see the change. The HTML is baked into the image, so I have to build a new image and tell Kubernetes to use it.
@@ -29,3 +32,20 @@ minikube image build -t mycv:v2 ./app
 Change the image line in deployment.yaml: image: mycv:v2
 kubectl apply -f k8s/deployment.yaml
 kubectl get pods
+
+    HORIZONTAL PODS AUTOSCALER
+kubectl autoscale deployment my-cv --cpu-percent=50 --min=2 --max=10
+kubectl get hpa -w 
+    TO CHANGE THE PERCENT SETTING
+kubectl delete hpa my-cv
+kubectl autoscale deployment my-cv --cpu=30% --min=2 --max=10
+    GENERATE CPU LOAD
+kubectl run load-generator --image=busybox --restart=Never -- /bin/sh -c "while true; do wget -q -O /dev/null http://my-cv & wget -q -O /dev/null http://my-cv & wget -q -O /dev/null http://my-cv & wget -q -O /dev/null http://my-cv & wait; done"
+kubectl top pods
+kubectl get pods -w
+kubectl get hpa
+kubectl delete pod load-generator
+
+    LIVENESS PROBE - READINESS PROBE
+kubectl get pods
+kubectl describe deployment my-cv
