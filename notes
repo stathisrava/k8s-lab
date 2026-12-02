@@ -1,5 +1,5 @@
     EVERY TIME
-1.start Docker
+1.start Docker Desktop
 2.minikube start
 3.kubectl get pods
 4.minikube service my-cv AND LEAVE IT RUNNING
@@ -46,6 +46,42 @@ kubectl get pods -w
 kubectl get hpa
 kubectl delete pod load-generator
 
-    LIVENESS PROBE - READINESS PROBE
+    READINESS: Kubernetes stops sending traffic to an unhealthy pod.    (0/1 but still running)
+    LIVENESS: Kubernetes restarts an unhealthy container.               (1/1)
+kubectl get pods -w
+kubectl exec my-cv-6f4559c9bb-mkl5k -- sh -c "mv /usr/share/nginx/html/index.html /usr/share/nginx/html/index.bak"
+kubectl describe pod my-cv-6f4559c9bb-mkl5k
+kubectl exec my-cv-6f4559c9bb-mkl5k -- ls -la /usr/share/nginx/html/    (the index.html is restored)
+
+    ConfigMaps: How to give your application configuration without rebuilding its Docker image.
+kubectl create configmap my-cv-config --from-literal=APP_ENV=development --from-literal=APP_COLOR=blue --from-literal=APP_VERSION=1.0
+kubectl get configmaps
+kubectl describe configmap my-cv-config
+
+    connect the ConfigMap to the deployment.yaml then:
+kubectl apply -f deployment.yaml
+kubectl exec my-cv-5dd98db958-g6dsw -- printenv APP_COLOR
+
+    when i edit, i have to restart the deployment 
+kubectl edit configmap my-cv-config
+kubectl rollout restart deployment my-cv
 kubectl get pods
-kubectl describe deployment my-cv
+kubectl exec my-cv-9b7f58c56-v78b5 -- printenv APP_COLOR
+
+    HOW TO CHANGE COLOR IN THE BROWSER WITHOUT REBUILDING THE IMAGE
+    create config.json with the values and add js in html 
+    mount the configmap as a volume in deployment.yaml
+    change the APP_COLOR variable to my custom in config.json 
+kubectl create configmap my-cv-config --from-literal=APP_ENV=development --from-literal=APP_VERSION=1.0 --from-file=config.json -o yaml --dry-run=client | kubectl apply -f -
+kubectl get pods
+kubectl exec my-cv-5b64d68874-d9hml -- cat /usr/share/nginx/html/config.json
+    build new image (because we changed the code not only the color), change the deployment and apply, then rollout and get pods and see the change in the broswer with refresh
+
+    AFTER THE FIRST TIME WE DO THIS:
+    Change color in config.json 
+    Update the ConfigMap:
+kubectl create configmap my-cv-config --from-literal=APP_ENV=development --from-literal=APP_VERSION=1.0 --from-file=config.json=.\app\config.json -o yaml --dry-run=client | kubectl apply -f -
+    Restart your Deployment:
+kubectl rollout restart deployment/my-cv
+kubectl rollout status deployment/my-cv
+    Refresh your browser!

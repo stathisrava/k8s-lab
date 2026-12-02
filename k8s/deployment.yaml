@@ -14,11 +14,20 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: mycv:v3
+          image: mycv:v4
           imagePullPolicy: IfNotPresent
+
+          envFrom:
+            - configMapRef:
+                name: my-cv-config
 
           ports:
             - containerPort: 80
+
+          volumeMounts:
+            - name: background-config
+              mountPath: /usr/share/nginx/html/config.json
+              subPath: config.json
 
           resources:
             requests:
@@ -34,6 +43,7 @@ spec:
               port: 80
             initialDelaySeconds: 10
             periodSeconds: 10
+            failureThreshold: 3
 
           readinessProbe:
             httpGet:
@@ -41,3 +51,11 @@ spec:
               port: 80
             initialDelaySeconds: 5
             periodSeconds: 5
+
+      volumes:
+        - name: background-config
+          configMap:
+            name: my-cv-config
+            items:
+              - key: config.json
+                path: config.json
