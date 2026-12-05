@@ -89,7 +89,7 @@ kubectl rollout status deployment/my-cv
     Refresh your browser!
 
     SECRETS: we will authenticate the page with username and password
-docker run --rm httpd:2.4-alpine htpasswd -nbB admin MySecret123
+docker run --rm httpd:2.4-alpine htpasswd -nbB admin 'YOUR PASSWORD' 
 New-Item -ItemType Directory -Force .\k8s\secrets
 Set-Content -Path .\k8s\secrets\auth -Value 'PASTE_COMPLETE_OUTPUT_HERE' -NoNewline
 kubectl create secret generic my-cv-auth --from-file=auth=.\k8s\secrets\auth
