@@ -46,6 +46,7 @@ kubectl get pods -w
 kubectl get hpa
 kubectl delete pod load-generator
 
+
     READINESS: Kubernetes stops sending traffic to an unhealthy pod.    (0/1 but still running)
     LIVENESS: Kubernetes restarts an unhealthy container.               (1/1)
 kubectl get pods -w
@@ -53,7 +54,8 @@ kubectl exec my-cv-6f4559c9bb-mkl5k -- sh -c "mv /usr/share/nginx/html/index.htm
 kubectl describe pod my-cv-6f4559c9bb-mkl5k
 kubectl exec my-cv-6f4559c9bb-mkl5k -- ls -la /usr/share/nginx/html/    (the index.html is restored)
 
-    ConfigMaps: How to give your application configuration without rebuilding its Docker image.
+
+    CONFIGMAPS: How to give your application configuration without rebuilding its Docker image.
 kubectl create configmap my-cv-config --from-literal=APP_ENV=development --from-literal=APP_COLOR=blue --from-literal=APP_VERSION=1.0
 kubectl get configmaps
 kubectl describe configmap my-cv-config
@@ -85,3 +87,21 @@ kubectl create configmap my-cv-config --from-literal=APP_ENV=development --from-
 kubectl rollout restart deployment/my-cv
 kubectl rollout status deployment/my-cv
     Refresh your browser!
+
+    SECRETS: we will authenticate the page with username and password
+docker run --rm httpd:2.4-alpine htpasswd -nbB admin MySecret123
+New-Item -ItemType Directory -Force .\k8s\secrets
+Set-Content -Path .\k8s\secrets\auth -Value 'PASTE_COMPLETE_OUTPUT_HERE' -NoNewline
+kubectl create secret generic my-cv-auth --from-file=auth=.\k8s\secrets\auth
+
+    create a nginx.config
+    do changes in deployment.yaml to mount the secret and use the nginx.config
+kubectl get secret my-cv-auth
+kubectl create configmap my-cv-nginx-config --from-file=default.conf=.\k8s\nginx.conf
+kubectl get configmap my-cv-nginx-config
+kubectl apply -f k8s/deployment.yaml
+kubectl rollout status deployment/my-cv
+kubectl get pods
+minikube service my-cv
+    open Kubernetes Dashboard
+minikube dashboard
