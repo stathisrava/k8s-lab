@@ -1,10 +1,11 @@
-# Start from a specific Nginx + Alpine version
-FROM nginx:1.31-alpine
+# Nginx build that runs as a non-root user (UID 101) and listens on 8080
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 
+# Root is needed only to patch OS packages, then we drop it again
+USER root
 RUN apk upgrade --no-cache
+USER 101
 
-# Copy our web page into Nginx's web directory
 COPY index.html /usr/share/nginx/html/index.html
 
-# Document that Nginx listens on port 80
-EXPOSE 80
+EXPOSE 8080

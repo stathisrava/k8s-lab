@@ -103,5 +103,6 @@ kubectl apply -f k8s/deployment.yaml
 kubectl rollout status deployment/my-cv
 kubectl get pods
 minikube service my-cv
+
     open Kubernetes Dashboard
 minikube dashboard
