@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: mycv:v4
+          image: mycv:v5
           imagePullPolicy: IfNotPresent
 
           envFrom:
@@ -23,7 +23,7 @@ spec:
                 name: my-cv-config
 
           ports:
-            - containerPort: 80
+            - containerPort: 8080
 
           volumeMounts:
             - name: background-config
@@ -51,7 +51,7 @@ spec:
           livenessProbe:
             httpGet:
               path: /healthz
-              port: 80
+              port: 8080
             initialDelaySeconds: 10
             periodSeconds: 10
             failureThreshold: 3
@@ -59,7 +59,7 @@ spec:
           readinessProbe:
             httpGet:
               path: /healthz
-              port: 80
+              port: 8080
             initialDelaySeconds: 5
             periodSeconds: 5
 

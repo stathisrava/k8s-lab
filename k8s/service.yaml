@@ -7,3 +7,4 @@ spec:
     app: my-cv          # "send traffic to pods with this label"
   ports:
     - port: 80            # Service port (also NGINX's default port)
+      targetPort: 8080
