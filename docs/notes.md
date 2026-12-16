@@ -20,8 +20,9 @@ kubectl get pods
 ```powershell
 minikube service my-cv
 ```
+<p align="center">
 <img width="50%"  alt="image" src="https://github.com/user-attachments/assets/a87d5e1b-e896-480a-ac1d-9e2c5b5bab2a" />
-
+</p>
 5. Terminal 1: check monitoring
 
 ```powershell
@@ -33,7 +34,7 @@ kubectl get pods -n monitoring
 ```powershell
 kubectl port-forward svc/monitoring-grafana 3000:80 -n monitoring
 ```
-<img width="1873" height="863" alt="image" src="https://github.com/user-attachments/assets/8b85eed4-3c06-4ce3-bd15-03d6d9f4bdd8" />
+<img width="50%" alt="image" src="https://github.com/user-attachments/assets/8b85eed4-3c06-4ce3-bd15-03d6d9f4bdd8" />
 <img width="1871" height="868" alt="image" src="https://github.com/user-attachments/assets/d28dbe44-2571-4949-96bf-21a79d84de8f" />
 <img width="1452" height="867" alt="image" src="https://github.com/user-attachments/assets/850999cc-9b96-4035-b3f7-0eaf1a750f8f" />
 
