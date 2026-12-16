@@ -326,6 +326,7 @@ minikube service my-cv
 <p align="center">
 <img width="50%" alt="image" src="https://github.com/user-attachments/assets/c6278aaa-f9e0-4171-ae02-25369b179c30" />
 </p>  
+
 ## Kubernetes Dashboard
 
 ```powershell
