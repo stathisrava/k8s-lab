@@ -1,5 +1,6 @@
 # Kubernetes Notes  
-  
+A hands-on Kubernetes lab built on Minikube. A personal CV website is packaged as a non-root NGINX container and used to practise core Kubernetes concepts step by step: Deployments and rolling updates, Horizontal Pod Autoscaling, readiness and liveness probes, ConfigMaps and Secrets, basic-auth protection, resource requests and limits, and monitoring with Prometheus and Grafana.
+
 ## Every time  
 
 1. Start Docker Desktop.
