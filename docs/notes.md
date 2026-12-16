@@ -20,7 +20,7 @@ kubectl get pods
 ```powershell
 minikube service my-cv
 ```
-<img width="100%"  alt="image" src="https://github.com/user-attachments/assets/a87d5e1b-e896-480a-ac1d-9e2c5b5bab2a" />
+<img width="50%"  alt="image" src="https://github.com/user-attachments/assets/a87d5e1b-e896-480a-ac1d-9e2c5b5bab2a" />
 
 5. Terminal 1: check monitoring
 
